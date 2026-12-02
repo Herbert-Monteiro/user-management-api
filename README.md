@@ -17,6 +17,7 @@ Projeto de portfólio. O frontend será desenvolvido em uma próxima etapa.
 - Tratamento global de exceções
 - Documentação interativa com Swagger/OpenAPI
 - Migrations de banco versionadas com Flyway
+- Lock otimista (@Version) no estoque, para evitar empréstimos simultâneos acima da quantidade disponível
 
 ## Stack
 
@@ -181,6 +182,7 @@ O schema do banco é versionado com Flyway. Os scripts ficam em `src/main/resour
 | `V1__create_tables.sql` | Cria as tabelas `users`, `books` e `loans` |
 | `V2__add_loan_indexes.sql` | Cria índices em `loans` para as consultas por usuário e por devolução |
 | `V3__seed_books.sql` | Insere 50 livros de exemplo (títulos e autores reais, ISBNs fictícios) |
+| `V4__add_book_version.sql` | Adiciona a coluna version em `books`s (lock otimista no estoque) |
 
 Regras:
 
@@ -364,15 +366,13 @@ User created
 | 400 | Campos inválidos ou JSON malformado |
 | 401 | E-mail ou senha incorretos no login, ou requisição sem token, com token inválido ou expirado |
 | 403 | Sem permissão (ex.: devolver empréstimo de outro usuário ou USER acessando rota `/admin`) || 404 | Livro, usuário ou empréstimo não encontrado |
-| 409 | Livro sem estoque, empréstimo duplicado, e-mail/CPF/ISBN já cadastrado |
+| 409 | Livro sem estoque, empréstimo duplicado, e-mail/CPF/ISBN já cadastrado ou registro alterado por outra requisição ao mesmo tempo (tente novamente)".|
 
 ---
 
 ## 🚧 Melhorias futuras
 
 - Frontend (próxima etapa do projeto)
-
-- Controle de concorrência no estoque (lock otimista com `@Version` ou lock pessimista), para evitar que empréstimos simultâneos ultrapassem a quantidade disponível
 - Testes de integração para os endpoints de livros e empréstimos
 
 ## 📸 Swagger
