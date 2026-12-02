@@ -6,6 +6,20 @@ API REST de gerenciamento de biblioteca: cadastro de usuários e livros, emprés
 
 Projeto de portfólio. O frontend será desenvolvido em uma próxima etapa.
 
+## 🚀 Demo online
+
+**Swagger (teste direto no navegador):**
+https://user-management-api-production-94817ec2.up.railway.app/swagger-ui/index.html
+
+> A API roda em plano gratuito e pode "dormir" quando fica sem uso: a primeira requisição pode levar alguns segundos. A raiz (`/`) responde 401 de propósito, porque as rotas exigem token.
+
+**Como testar:**
+1. Em `POST /auth/register`, crie um usuário (ou use a conta de demonstração, se eu a tiver passado a você).
+2. Em `POST /auth/login`, pegue o token.
+3. Clique em **Authorize** (cadeado), cole o token e teste os endpoints.
+
+Deploy no [Railway](https://railway.com) (API via Docker + MySQL gerenciado).
+
 ## Funcionalidades
 
 - Autenticação e autorização com JWT
@@ -31,6 +45,7 @@ Projeto de portfólio. O frontend será desenvolvido em uma próxima etapa.
 - JUnit 5, Mockito e H2 (testes)
 - Docker e Docker Compose
 - Flyway (migrations)
+- Deploy: Railway
 
 ## 🐳 Rode com um comando
 
@@ -172,6 +187,7 @@ Cobertura atual:
 
 - `LoanServiceTest` (JUnit 5 + Mockito + AssertJ): preço por faixas de dias, multa composta, criação de empréstimo com baixa de estoque, devolução com reposição de estoque e regras de permissão (dono x outro usuário x ADMIN)
 - `AuthFlowIntegrationTest`: rota protegida sem token é barrada; cadastro, login e acesso com o token
+- `BookOptimisticLockTest` : atualização de um livro com versão antiga (`@Version`) é rejeitada com `OptimisticLockingFailureException`, evitando que duas requisições simultâneas sobrescrevam o estoque
 
 ## 🗄️ Migrations (Flyway)
 
