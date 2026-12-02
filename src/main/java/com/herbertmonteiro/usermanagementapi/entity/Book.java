@@ -1,7 +1,7 @@
 package com.herbertmonteiro.usermanagementapi.entity;
 import  jakarta.persistence.*;
 import lombok.*;
-
+import jakarta.persistence.Version;
 import java.time.LocalDateTime;
 
 @Entity
@@ -27,5 +27,8 @@ public class Book {
     private Integer quantity;
     @Column(name = "created_at")
     private LocalDateTime createdAt;
+
+    @Version
+    private Long version;
 
 }
